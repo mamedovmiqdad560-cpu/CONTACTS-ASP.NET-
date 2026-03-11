@@ -1,0 +1,40 @@
+﻿@model CONTACTS_.Models.Contact
+
+<link rel="stylesheet" href="~/css/site.css" />
+
+<div class="form-container">
+
+    <h2>Add Contact</h2>
+
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+
+        <div class="input-group">
+            <label>Name</label>
+            <input asp-for="Name" />
+        </div>
+
+        <div class="input-group">
+            <label>Lastname</label>
+            <input asp-for="Lastname" />
+        </div>
+
+        <div class="input-group">
+            <label>Phone</label>
+            <input asp-for="Number" />
+        </div>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input asp-for="Email" />
+        </div>
+
+        <div class="input-group">
+            <label>Upload Photo</label>
+            <input type="file" name="Photo" />
+        </div>
+
+        <button type="submit" class="submit-btn">Add Contact</button>
+
+    </form>
+
+</div>

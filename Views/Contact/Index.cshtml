@@ -1,0 +1,85 @@
+﻿@model List<CONTACTS_.Models.Contact>
+
+<link rel="stylesheet" href="~/css/site.css" />
+
+<div class="top-bar">
+    <h1>My Contacts</h1>
+    <a href="/Contact/Create" class="add-btn">+ Add Contact</a>
+</div>
+<form method="get" class="search-form">
+
+    <input type="text"
+           name="SearchText"
+           placeholder="Search contacts..."
+           value="@Context.Request.Query["SearchText"]" />
+
+    <button type="submit">Search</button>
+
+</form>
+
+<div class="cards">
+
+    @foreach (var c in Model)
+    {
+        <div class="card">
+
+            <a href="/Contact/Delete/@c.Id" class="delete">✖</a>
+
+            @if (!string.IsNullOrEmpty(c.PhotoPath))
+            {
+                <img src="/images/contacts/@c.PhotoPath" class="avatar-img" />
+            }
+            else
+            {
+                <div class="avatar">
+                    @c.Name.Substring(0, 1).ToUpper()
+                </div>
+            }
+
+            <h3>@c.Name</h3>
+
+            <div class="extra-info">
+
+                <p>
+                    <span class="label">Phone:</span>
+                    <span>@c.Number</span>
+                </p>
+
+                @if (!string.IsNullOrEmpty(c.Email))
+                {
+                    <p>
+                        <span class="label">Email:</span>
+                        <span>@c.Email</span>
+                    </p>
+                }
+
+                <a href="/Contact/Edit/@c.Id" class="edit-btn">Edit</a>
+
+            </div>
+
+            <p class="view-more" onclick="toggleInfo(this)">View more</p>
+
+        </div>
+    }
+
+</div>
+
+<script>
+
+    function toggleInfo(element){
+
+    let card = element.parentElement;
+    let info = card.querySelector(".extra-info");
+
+    if(info.style.display === "block"){
+    info.style.display="none";
+    element.innerText="View more";
+    }
+    else{
+    info.style.display="block";
+    element.innerText="Hide";
+    }
+
+    }
+
+</script>
